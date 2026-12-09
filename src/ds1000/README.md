@@ -160,9 +160,7 @@ Reproduction requirements and steps:
 
 ## Notes & Caveats
 
-- **Timeout settings**: 
-  - Agent timeout: 600 seconds (10 minutes)
-  - Verifier timeout: 120 seconds (2 minutes)
+- **Timeout settings**: `run_adapter.py --timeout` (default 900 seconds) sets both `[agent].timeout_sec` and `[verifier].timeout_sec` in each generated `task.toml`.
 - **Docker image**: Uses `python:3.10-slim` base image with data science libraries
 - **Prebuilt image**: Compose is set to use `ds1000:latest` (prebuilt)
 - **Task 819 known issue**: This task uses `from sklearn.datasets import fetch_california_housing`, which fetches data from a remote server. The server currently returns HTTP 403 Forbidden, causing this task to fail in Oracle experiments.
